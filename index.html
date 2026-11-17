@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a100e"><title>Dovell — Operations Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">D</span><span><b>Dovell</b><small>Kitchens &amp; Bathrooms</small></span></div>
+  <label class="search"><span>⌕</span><input id="global-search" placeholder="Find a job, a client..."><kbd>⌘ K</kbd></label>
+  <div class="nav-group"><small>WORKSHOP</small>
+    <button class="nav-item active" data-page="today"><span>◷</span>Today</button>
+    <button class="nav-item" data-page="jobs"><span>▦</span>Jobs <i>7</i></button>
+    <button class="nav-item" data-page="site"><span>▤</span>Site plan</button>
+    <button class="nav-item" data-page="crews"><span>♧</span>Crews</button>
+  </div>
+  <div class="nav-group"><small>BUSINESS</small>
+    <button class="nav-item" data-page="money"><span>£</span>Money <i class="alert">3</i></button>
+    <button class="nav-item" data-page="materials"><span>▧</span>Materials <i>4</i></button>
+    <button class="nav-item" data-page="customers"><span>♙</span>Customers</button>
+    <button class="nav-item" data-page="reports"><span>▥</span>Reports</button>
+  </div>
+  <div class="sidebar-bottom"><div class="crew-online"><i></i><b>17 / 18 on-site today</b><small>One crew running behind</small></div><div class="dark-toggle"><span>☾ &nbsp; Dark mode</span><button id="theme-toggle" aria-label="Toggle theme"><i></i></button></div><div class="user"><span class="avatar">PH</span><span><b>Priya Halloran</b><small>Operations lead</small></span><span class="dots">···</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="breadcrumbs">Good morning, Priya <span>·</span> <b id="crumb">Today</b></div><div class="top-actions"><span class="overdue">£8,800 owed</span><button class="round" id="search-open">⌕</button><button class="round">♧</button><button class="new-btn" id="new-action">＋ New</button></div></header>
+<div id="page-content"></div>
+</main>
+</div>
+<div class="modal hidden" id="modal"><div class="dialog"><button class="close" id="close-modal">×</button><h2 id="modal-title">New job</h2><p id="modal-desc">Add a job to your workshop.</p><form id="modal-form"><label>Job / customer name<input id="new-name" required placeholder="e.g. Smith family kitchen"></label><label>Job type<select id="new-type"><option>Kitchen</option><option>Bathroom</option><option>Utility</option><option>Bedroom</option></select></label><label>Value (£)<input id="new-value" type="number" min="0" value="12500"></label><button class="primary" type="submit">Create job</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
